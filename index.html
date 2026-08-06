@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>amorch | Atelier Virtual 360°</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Three.js y OrbitControls para la visualización 360° -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+  <header class="header">
+    <h1 class="logo">amorch</h1>
+    <p class="tagline">Atelier & Alta Costura | Novias • 15 Años • Fiesta</p>
+  </header>
+
+  <main class="app-container">
+    <!-- Visualizador 3D (360°) -->
+    <section class="preview-section">
+      <div class="canvas-card">
+        <div class="canvas-header">
+          <span class="badge">Boceto de Moda 360° 🔄 (Gira para ver la Espalda y Velo)</span>
+        </div>
+        
+        <div id="canvas-3d-container"></div>
+
+        <div class="summary-box">
+          <h4 id="design-title">Vestido de Gala / Novia</h4>
+          <p id="design-summary">Cargando modelo de alta costura...</p>
+          <button id="btn-save" class="btn-primary">Reservar Boceto en Atelier</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel de Selección Completo -->
+    <section class="controls-section">
+      
+      <!-- 1. Tipo de Evento -->
+      <div class="control-group">
+        <h3>1. Ocasión del Vestido</h3>
+        <div class="option-grid">
+          <button class="option-btn active" data-type="event" data-value="casamiento">Casamiento / Novia</button>
+          <button class="option-btn" data-type="event" data-value="quince">15 Años / Quinceañera</button>
+          <button class="option-btn" data-type="event" data-value="fiesta">Fiesta / Gala / Egreso</button>
+        </div>
+      </div>
+
+      <!-- 2. Silueta / Corte -->
+      <div class="control-group">
+        <h3>2. Silueta del Vestido</h3>
+        <div class="option-grid">
+          <button class="option-btn active" data-type="silhouette" data-value="princesa">Princesa / Ampón</button>
+          <button class="option-btn" data-type="silhouette" data-value="evase">Evasé / Línea A</button>
+          <button class="option-btn" data-type="silhouette" data-value="sirena">Corte Sirena</button>
+          <button class="option-btn" data-type="silhouette" data-value="recto">Recto / Tubo</button>
+        </div>
+      </div>
+
+      <!-- 3. Largo del Vestido -->
+      <div class="control-group">
+        <h3>3. Largo & Cola</h3>
+        <div class="option-grid">
+          <button class="option-btn active" data-type="length" data-value="cola">Largo con Cola Real</button>
+          <button class="option-btn" data-type="length" data-value="largo">Largo al Suelo</button>
+          <button class="option-btn" data-type="length" data-value="midi">Midi (Media Pierna)</button>
+          <button class="option-btn" data-type="length" data-value="corto">Corto (Mini Cóctel)</button>
+        </div>
+      </div>
+
+      <!-- 4. Textura y Tela Base -->
+      <div class="control-group">
+        <h3>4. Tela Principal</h3>
+        <div class="option-grid">
+          <button class="option-btn active" data-type="fabric" data-value="saten">Seda / Satén (Satinado)</button>
+          <button class="option-btn" data-type="fabric" data-value="tul">Tul Roto / Tul de Seda</button>
+          <button class="option-btn" data-type="fabric" data-value="encaje">Encaje / Guipur</button>
+          <button class="option-btn" data-type="fabric" data-value="mate">Crepe Silk / Mate</button>
+        </div>
+      </div>
+
+      <!-- 5. Paleta de Colores Exclusiva -->
+      <div class="control-group">
+        <h3>5. Color de la Prenda</h3>
+        <div class="color-palette">
+          <button class="color-btn active" style="background-color: #FFFFFF; border: 1px solid #ddd;" data-color="#FFFFFF" data-name="Blanco Óptico"></button>
+          <button class="color-btn" style="background-color: #FFFDD0;" data-color="#FFFDD0" data-name="Ivory / Marfil"></button>
+          <button class="color-btn" style="background-color: #F7E7CE;" data-color="#F7E7CE" data-name="Champaña Novia"></button>
+          <button class="color-btn" style="background-color: #E8C3C8;" data-color="#E8C3C8" data-name="Rosa Cuarzo / Blush"></button>
+          <button class="color-btn" style="background-color: #D4AF37;" data-color="#D4AF37" data-name="Dorado Luxe"></button>
+          <button class="color-btn" style="background-color: #E5E4E2;" data-color="#E5E4E2" data-name="Plata Metálico"></button>
+          <button class="color-btn" style="background-color: #8B0000;" data-color="#8B0000" data-name="Rojo Borgoña"></button>
+          <button class="color-btn" style="background-color: #2C3E50;" data-color="#2C3E50" data-name="Azul Noche"></button>
+          <button class="color-btn" style="background-color: #2E8B57;" data-color="#2E8B57" data-name="Verde Esmeralda"></button>
+          <button class="color-btn" style="background-color: #4B0082;" data-color="#4B0082" data-name="Violeta Real"></button>
+          <button class="color-btn" style="background-color: #1A1A1A;" data-color="#1A1A1A" data-name="Negro Noche"></button>
+        </div>
+      </div>
+
+      <!-- 6. Velo y Accesorios Nupciales/Quince -->
+      <div class="control-group">
+        <h3>6. Velo & Complementos</h3>
+        <div class="option-grid mb-10">
+          <button class="option-btn active" data-type="veil" data-value="none">Sin Velo</button>
+          <button class="option-btn" data-type="veil" data-value="corto">Velo Corto / Blusher</button>
+          <button class="option-btn" data-type="veil" data-value="largo">Velo Largo / Catedral</button>
+        </div>
+      </div>
+
+      <!-- 7. Decoración y Apliques -->
+      <div class="control-group">
+        <h3>7. Bordados & Apliques</h3>
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <input type="checkbox" id="toggle-rhinestones">
+            Pedrería & Brillos en Escote / Corpiño
+          </label>
+
+          <label class="toggle-item">
+            <input type="checkbox" id="toggle-lace-overlays">
+            Superposición de Encaje Floral en Falda
+          </label>
+
+          <label class="toggle-item">
+            <input type="checkbox" id="toggle-belt">
+            Cinto / Cinturón de Pedrería Dorado
+          </label>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
